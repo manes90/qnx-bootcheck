@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+NOTES.md
+PAKET-YOUTUBE-DEMO.md
+demo-build/
+*.mp4
+bukti-sdp/mkqnx-*/
+bukti-sdp/*.ifs
+bukti-sdp/*.efi
+bukti-sdp/hello
+bukti-sdp/hello-x86_64

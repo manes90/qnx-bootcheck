@@ -1,0 +1,40 @@
+Startup header at 512: version 1, x86_64, virtual, compression=none
+  startup_size=196936 stored_size=10930520 imagefs_size=10733584 ram_size=10930520
+  image_paddr=0x1400200 ram_paddr=0x1400200
+  startup checksum: OK
+Image filesystem: mountpoint=/ image_size=10733584 entries=106
+  image checksum: OK
+      Offset       Size  Name
+           -          -  
+      0x1cb8     983040  proc/boot/procnto-smp-instr
+           -          -  bin
+           -          -  bin/cp -> /proc/boot/toybox
+           -          -  bin/ksh -> /proc/boot/ksh
+           -          -  bin/rm -> /proc/boot/toybox
+           -          -  bin/sh -> /proc/boot/ksh
+           -          -  etc -> /data/var/etc
+           -          -  proc
+           -          -  proc/boot
+           -          -  proc/boot/ability -> on
+           -          -  proc/boot/build
+      0x1971         26  proc/boot/build.date
+    0xa38d8b       4335  proc/boot/build/data.build
+    0xa37a45       4934  proc/boot/build/ifs.build
+    0xa3ab29       2543  proc/boot/build/options
+    0xa39e7a       3247  proc/boot/build/options.inc
+    0xa34cb8      11661  proc/boot/build/system.build
+    0x457cb8      16384  proc/boot/cam-disk.so
+           -          -  proc/boot/cat -> toybox
+           -          -  proc/boot/chmod -> toybox
+           -          -  proc/boot/dd -> toybox
+    0x1eccb8     139264  proc/boot/devb-eide
+    0x1d0cb8      77824  proc/boot/devc-ser8250
+           -          -  proc/boot/echo -> toybox
+    0x495cb8     106496  proc/boot/fs-dos.so
+    0x45bcb8     237568  proc/boot/fs-qnx6.so
+    0xa28cb8      49152  proc/boot/fs-qtd.so
+    0x221cb8      28672  proc/boot/fsevmgr
+    0x1c8cb8      32768  proc/boot/getconf
+           -          -  proc/boot/grep -> toybox
+    0x40ccb8     307200  proc/boot/io-blk.so
+    0x165cb8     274432  proc/boot/ksh

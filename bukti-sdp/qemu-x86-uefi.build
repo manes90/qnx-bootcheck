@@ -1,0 +1,20 @@
+[image=0x1000000]
+[virtual=x86_64,uefi] .boot = {
+    startup-x86 -v -D ps2 -D pckbd
+    PATH=/proc/boot:/bin:/usr/bin
+    LD_LIBRARY_PATH=/proc/boot:/lib:/usr/lib
+    procnto-smp-instr -v
+}
+[+script] .script = {
+    procmgr_symlink ../../proc/boot/libc.so.6 /usr/lib/libc.so.6
+    procmgr_symlink ../../proc/boot/ldqnx-64.so.2 /usr/lib/ldqnx-64.so.2
+    display_msg "qnx-bootcheck demo image booting..."
+    /proc/boot/hello
+    display_msg "HELLO_DONE"
+    reopen /dev/con1
+    [+session] /proc/boot/ksh
+}
+libc.so.6
+ldqnx-64.so.2=/home/hatch/qnx800/target/qnx/x86_64/usr/lib/ldqnx-64.so.2
+ksh
+hello=/home/hatch/workspace/hackathons/qnx-2026/bukti-sdp/hello-x86_64

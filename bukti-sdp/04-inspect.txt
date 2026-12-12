@@ -1,0 +1,34 @@
+Startup header at 512: version 1, x86_64, virtual, compression=none
+  startup_size=196936 stored_size=2416196 imagefs_size=2219260 ram_size=2416196
+  image_paddr=0x1000200 ram_paddr=0x1000200
+  startup checksum: OK
+Image filesystem: mountpoint=/ image_size=2219260 entries=11
+  image checksum: OK
+      Offset       Size  Name
+           -          -  
+       0xcb8     983040  proc/boot/procnto-smp-instr
+           -          -  proc
+           -          -  proc/boot
+       0x274        404  proc/boot/.script
+    0x21bcb8       8192  proc/boot/hello
+    0x1d8cb8     274432  proc/boot/ksh
+           -          -  proc/boot/ldqnx-64.so -> ldqnx-64.so.2
+    0x19dcb8     241664  proc/boot/ldqnx-64.so.2
+           -          -  proc/boot/libc.so -> libc.so.6
+     0xf0cb8     708608  proc/boot/libc.so.6
+  md5 34e922d13c9075da52770188afe82fa3  proc/boot/procnto-smp-instr
+  md5 1f6ee671ea94394ea20fd36127e7fd73  proc/boot/.script
+  md5 562c09510d6a4cfde43a0dacbd31c434  proc/boot/hello
+  md5 cf1a1b7bc4d0d9e58f1054df393470e0  proc/boot/ksh
+  md5 ad35ec68239a006bb56c5f77c2d1b80c  proc/boot/ldqnx-64.so.2
+  md5 9810345c7661b9a257fa20bd48831e26  proc/boot/libc.so.6
+  boot script (proc/boot/.script, 404 bytes):
+    - symlink ../../proc/boot/libc.so.6 -> /usr/lib/libc.so.6
+    - symlink ../../proc/boot/ldqnx-64.so.2 -> /usr/lib/ldqnx-64.so.2
+    - display 'qnx-bootcheck demo image booting...\n'
+    - run /proc/boot/hello  [env: hello PATH=/proc/boot:/bin:/usr/bin]  (policy=nochange, prio=0)
+    - display 'HELLO_DONE\n'
+    - reopen /dev/con1 (checks=50)
+    - run /proc/boot/ksh  [env: ksh PATH=/proc/boot:/bin:/usr/bin]  (policy=nochange, prio=0, session)
+    ! script record at 400: size 0 < 4, stopping
+    ! 4 trailing byte(s) after last script record

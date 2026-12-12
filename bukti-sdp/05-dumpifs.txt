@@ -1,0 +1,22 @@
+  Offset     Size    Entry Name
+ 1000000      200        0 *.boot
+ 1000200      100     ---- Startup-header flags1=0x21 flags2=0 paddr_bias=0
+ 1000300    30048  1002058 startup.*
+ 1030348       5c     ---- Image-header mountpoint=/
+ 10303a4      218     ---- Image-directory
+    ----     ----     ---- Root-dirent
+ 1031000    f0000     ---- proc/boot/procnto-smp-instr
+    ----     ----     ---- proc
+    ----     ----     ---- proc/boot
+ 10305bc      194     ---- proc/boot/.script
+ 124c000     2000     ---- proc/boot/hello
+ 1209000    43000     ---- proc/boot/ksh
+    ----        d     ---- proc/boot/ldqnx-64.so -> ldqnx-64.so.2
+ 11ce000    3b000     ---- proc/boot/ldqnx-64.so.2
+    ----        9     ---- proc/boot/libc.so -> libc.so.6
+ 1121000    ad000     ---- proc/boot/libc.so.6
+ 124e000       44     ---- Image-trailer
+Image SHA512=73676ae5ea7c8256aff86899b3941cc7fb9df781a1efb37f63bd8d4487bc8c0f1bf3b68e4c6c061aa3780ba1d5b021a6ab330192893de40c26f240e9403a3749
+Image cksum=0x163bbc54
+Startup SHA512=a0085d3df999939b6de561899bfd3b4621560e4034f0d09a237356cb7752f29b7f7bfb8825dcccbb70b8823842c38607d265aa1390934e4e1fe9f6128457e5d5
+Startup cksum=0xa85e267d

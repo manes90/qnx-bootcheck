@@ -1,0 +1,33 @@
+# Minimal QNX 8.0 boot image for QEMU 'virt' (aarch64).
+# Build with the SDP 8.0 toolchain once installed:
+#   source ~/qnx800/qnxsdp-env.sh
+#   mkifs -r $QNX_TARGET qemu-virt.build qemu-virt.ifs
+# Boot:
+#   qemu-system-aarch64 -machine virt -cpu cortex-a57 -m 256 \
+#       -kernel qemu-virt.ifs -nographic
+#
+# Image address and startup program follow the QEMU virt layout used by
+# community QNX 8.0 QEMU examples (startup-qemu-virt, 0x40200000).
+# Verify against your SDP install before relying on it.
+
+[image=0x40200000]
+[virtual=aarch64le,elf] .boot = {
+    startup-qemu-virt -v
+    PATH=/proc/boot:/bin:/usr/bin
+    LD_LIBRARY_PATH=/proc/boot:/lib:/usr/lib
+    procnto-smp-instr -v
+}
+
+[+script] .script = {
+    procmgr_symlink ../../proc/boot/libc.so.4 /usr/lib/libc.so.4
+    display_msg "qnx-bootcheck demo image booting..."
+    /proc/boot/hello
+    reopen /dev/con1
+    [+session] /proc/boot/ksh
+}
+
+# Kernel and C library come from the SDP target tree.
+procnto-smp-instr
+libc.so.4
+ksh
+hello=hello
